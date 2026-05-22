@@ -270,7 +270,7 @@
     }
     .pourquoi-bg {
       position: absolute; inset: 0;
-      background-image: url('assets/essence-lifestyle.jpg');
+      background-image: url('assets/lifestyle-nuit.png');
       background-size: cover; background-position: center 30%;
     }
     .pourquoi-overlay {
@@ -356,6 +356,33 @@
       font-size: clamp(1rem, 1.8vw, 1.2rem);
     }
     @media (max-width: 600px) { #sensorielle { padding: 96px 28px; } }
+
+    /* ===== PHASE 2 — Bientôt disponible ===== */
+    .univers-phase2 {
+      opacity: 0.38;
+      filter: grayscale(20%);
+      pointer-events: none;
+      cursor: default;
+      position: relative;
+    }
+
+    .badge-bientot {
+      display: inline-block;
+      margin-bottom: 14px;
+      background: transparent;
+      color: rgba(250,245,236,0.45);
+      border: 1px solid rgba(201,168,76,0.22);
+      font-family: Arial, sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.22em; text-transform: uppercase; padding: 5px 12px;
+    }
+
+    .univers-active-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      background: var(--or); color: var(--noir);
+      font-family: Arial, sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 12px;
+    }
 
     /* ===== URGENCE ===== */
     .urgence-block {
@@ -744,6 +771,9 @@
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 960px) {
+      #lifestyle > div { grid-template-columns: 1fr; max-height: none; }
+      #lifestyle > div > div { min-height: 380px; }
+
       nav { padding: 18px 24px; }
       .nav-links { display: none; }
       .nav-cta { display: none; }
@@ -845,7 +875,7 @@
   </div>
 
   <div class="collection-packshot reveal" style="max-width:780px;margin:0 auto 0;">
-    <img src="assets/cremes-packshot.jpg" alt="Niani Senteurs — Crèmes Corps 230ml, Karité & Baobab" loading="lazy"
+    <img src="assets/cremes-packshot.jpg" alt="Niani Senteurs — Crèmes Corps 200ml, Karité & Baobab" loading="lazy"
       style="width:100%;border:1px solid rgba(201,168,76,0.15);" />
   </div>
 
@@ -901,9 +931,9 @@
 
       <div class="coffret-contenu">
         <div class="coffret-contenu-title">Contenu</div>
-        <div class="coffret-row">Crème Corps 230ml — Karité &amp; Baobab</div>
-        <div class="coffret-row">Brume Parfumée 236ml — Fine Fragrance Mist</div>
-        <div class="coffret-row">Boîte rigide aimantée &amp; insert mousse noire</div>
+        <div class="coffret-row">Crème Corps 200ml — Karité &amp; Baobab</div>
+        <div class="coffret-row">Brume Parfumée 200ml — Fine Fragrance Mist</div>
+        <div class="coffret-row">Boîte rigide terracotta &amp; insert mousse EVA</div>
         <div class="coffret-row">Message intérieur imprimé</div>
       </div>
 
@@ -926,9 +956,10 @@
 
   <div class="collection-univers">
 
-    <!-- Peau de Reine -->
-    <div class="univers-card reveal">
+    <!-- Peau de Reine — Phase 2 -->
+    <div class="univers-card reveal univers-phase2">
       <div class="univers-num">01</div>
+      <span class="badge-bientot">Bientôt disponible</span>
       <p class="univers-gamme">Gamme Jour</p>
       <h3 class="univers-nom">Peau de Reine</h3>
       <p class="univers-notes">Peau propre. Intime. Inoubliable.</p>
@@ -941,16 +972,18 @@
       </div>
       <div style="position:relative;z-index:1;">
         <div class="univers-num">02</div>
+        <span class="univers-active-badge">Collection fondatrice</span>
         <p class="univers-gamme" style="color:var(--or);">Gamme Nuit</p>
         <h3 class="univers-nom">Niani Noir</h3>
-        <p class="univers-notes">Oud fumé. Profond. Nocturne.</p>
+        <p class="univers-notes" style="color:rgba(250,245,236,0.75);">Chaleureux. Sensuel. Élégant.</p>
       </div>
     </div>
 
-    <!-- Sahel Doré -->
-    <div class="univers-card reveal" style="transition-delay:0.3s;">
+    <!-- Sahel Doré — Phase 2 -->
+    <div class="univers-card reveal univers-phase2" style="transition-delay:0.3s;">
       <div class="univers-num">03</div>
-      <span class="univers-badge">Édition Limitée</span>
+      <span class="badge-bientot">Bientôt disponible</span>
+      <span class="univers-badge" style="margin-left:6px;">Édition Limitée</span>
       <p class="univers-gamme">Gamme Jour</p>
       <h3 class="univers-nom">Sahel Doré</h3>
       <p class="univers-notes">Floral chaud. Lumineux. Maîtrisé.</p>
@@ -1008,7 +1041,7 @@
   <div class="histoire-inner">
 
     <div class="histoire-img reveal-left">
-      <img src="assets/sira-fondatrice.jpg" alt="Sira Tiati Sarr — Fondatrice Niani Senteurs" loading="lazy" style="object-position: center top;" />
+      <img src="assets/logo-ingredients.png" alt="Niani Senteurs — Ingrédients naturels africains, karité & baobab" loading="lazy" style="object-position: center center;" />
       <div class="histoire-img-frame"></div>
       <span class="histoire-img-tag">Dakar, Sénégal</span>
     </div>
@@ -1023,6 +1056,37 @@
       <p style="margin-bottom:32px;">Avec exigence.<br>Avec intention.<br>Avec respect.</p>
       <p style="font-size:0.88rem;color:var(--texte-clair);font-style:italic;margin-bottom:28px;">— Sira Sarr, Fondatrice</p>
       <a href="#liste" class="cta-link">Suivre le lancement →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== LIFESTYLE STRIP ===== -->
+<section id="lifestyle" style="background:var(--noir);overflow:hidden;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;max-height:680px;">
+
+    <div style="position:relative;overflow:hidden;">
+      <img src="assets/tube-packshot.jpg"
+        alt="Niani Noir Midnight Ritual — Crème Parfumée Corps 200ml"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 9s ease;" />
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,26,0.6) 0%,transparent 60%);"></div>
+      <div style="position:absolute;bottom:32px;left:32px;">
+        <p style="font-family:Georgia,serif;font-size:0.72rem;letter-spacing:0.22em;color:var(--or);text-transform:uppercase;">Niani Noir</p>
+        <p style="font-family:Georgia,serif;font-size:1.1rem;color:var(--creme);font-style:italic;margin-top:4px;">Midnight Ritual</p>
+      </div>
+    </div>
+
+    <div style="position:relative;overflow:hidden;">
+      <img src="assets/huile-baobab.png"
+        alt="Niani Senteurs — Huile de Baobab Précieuse 50ml"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,26,0.6) 0%,transparent 60%);"></div>
+      <div style="position:absolute;bottom:32px;left:32px;">
+        <p style="font-family:Georgia,serif;font-size:0.72rem;letter-spacing:0.22em;color:var(--or);text-transform:uppercase;">L'Essentiel</p>
+        <p style="font-family:Georgia,serif;font-size:1.1rem;color:var(--creme);font-style:italic;margin-top:4px;">Huile de Baobab Précieuse</p>
+      </div>
     </div>
 
   </div>
