@@ -1,0 +1,38 @@
+# Déploiement autonome : application + PostgreSQL.
+# Prérequis : un fichier .env à côté de ce fichier (voir .env.example) contenant
+# au minimum POSTGRES_PASSWORD, DATA_ENCRYPTION_KEY et ANTHROPIC_API_KEY.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: cap_candidature
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cap -d cap_candidature"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://cap:${POSTGRES_PASSWORD}@db:5432/cap_candidature
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?définir DATA_ENCRYPTION_KEY dans .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      RETENTION_DAYS: ${RETENTION_DAYS:-180}
+      MONTHLY_AI_QUOTA: ${MONTHLY_AI_QUOTA:-30}
+    # N'exposer que sur la boucle locale : le HTTPS est assuré par un proxy inverse (Caddy, Nginx, Traefik).
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  pgdata:
